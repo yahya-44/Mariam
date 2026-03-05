@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة مريم ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink-dark: #ff85a2;
+            --pink-light: #ffccd5;
+            --bg-color: #fff0f3;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #444;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { max-width: 600px; width: 100%; text-align: center; padding-bottom: 150px; }
+
+        .intro-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border-right: 8px solid var(--pink-dark);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        .btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+            transition: 0.3s;
+            margin: 15px 0;
+        }
+
+        .btn:hover { transform: scale(1.05); background-color: #f76c8e; }
+
+        .hidden-section {
+            display: none;
+            margin-top: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(50px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        #typing-text { font-size: 1.3rem; color: #d81b60; line-height: 2; font-weight: 500; }
+        .surprise-img { width: 100%; max-width: 400px; border-radius: 20px; margin: 25px 0; border: 6px solid var(--pink-light); }
+        .msg-text { font-size: 1.2rem; color: #6a1b9a; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="intro-box">
+            <h3 style="color: var(--pink-dark);">رسالة قبل البدء.. ✨</h3>
+            <p>أتمنى تقرين الرسالة قبل ما تروحين لزر عرض المفاجأة..</p>
+            <p>طبعاً أنا سويت هاي المفاجأة لعدة أسباب مذكورة داخل المفاجأة، وكل الأشخاص اللي قصدتهم داخل المفاجأة سويت لهم نفس هاي المفاجأة، فأتمنى ما يُساء فهمي بهاي النقطة.</p>
+            <p>وطبعاً أنا متأكد أنتِ راح تفهمين قصدي بس مع ذلك حبيت أقولها.. هسا يلا نتابع للمفاجأة!</p>
+            
+            <button class="btn" id="start-btn" onclick="startSurprise()">افتح المفاجأة 🎁</button>
+        </div>
+
+        <audio id="birthdayMusic" src="https://files.catbox.moe/h8gdad.mp3"></audio>
+
+        <div id="message-section" class="hidden-section">
+            <div id="typing-text"></div>
+            <button id="follow-btn" class="btn" style="display: none;" onclick="showNextPart1()">متابعة ✨</button>
+        </div>
+
+        <div id="part1" class="hidden-section">
+            <p class="msg-text">لم أنسَ جميع الذين باركوا لي في عيد ميلادي ❤️</p>
+            <img src="image1.jpg" alt="صورة 1" class="surprise-img">
+            <br>
+            <button class="btn" onclick="showNextPart2()">متابعة المزيد 🌸</button>
+        </div>
+
+        <div id="part2" class="hidden-section">
+            <p class="msg-text">لم أنسَ دعمكم لي وكلامكم الذي كان يحفزني دائماً، شكراً لكم! 🥰</p>
+            <img src="image2.jpg" alt="صورة 2" class="surprise-img">
+            <h2 style="color: var(--pink-dark); margin-top: 30px; border-top: 2px dashed var(--pink-light); padding-top: 20px;">دمتِ فخراً للتمريض يا مريم</h2>
+        </div>
+    </div>
+
+    <script>
+        const message = "في مثل هذا اليوم 6/3/2007 ولدت أميرة التمريض مريم.. فكل عام وأنتِ بألف خير وإن شاء الله أيامكِ كلها سعادة وفرح وتفوق 🌸";
+        let index = 0;
+
+        // دالة لإطلاق الألعاب النارية
+        function launchFireworks() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff85a2', '#ffccd5', '#ffffff']
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff85a2', '#ffccd5', '#ffffff']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+
+        function startSurprise() {
+            document.getElementById('birthdayMusic').play().catch(e => console.log("الصوت يحتاج تفاعل"));
+            launchFireworks(); // تشغيل الألعاب النارية عند البدء
+
+            const section = document.getElementById('message-section');
+            section.style.display = 'block';
+            smoothScroll(section);
+            typeWriter();
+            document.getElementById('start-btn').style.display = 'none';
+        }
+
+        function typeWriter() {
+            if (index < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 70);
+            } else {
+                document.getElementById('follow-btn').style.display = 'inline-block';
+                smoothScroll(document.getElementById('follow-btn'));
+            }
+        }
+
+        function showNextPart1() {
+            launchFireworks(); // تشغيل الألعاب النارية عند كل مرحلة جديدة
+            const part = document.getElementById('part1');
+            part.style.display = 'block';
+            smoothScroll(part);
+        }
+
+        function showNextPart2() {
+            launchFireworks();
+            const part = document.getElementById('part2');
+            part.style.display = 'block';
+            smoothScroll(part);
+        }
+
+        function smoothScroll(target) {
+            setTimeout(() => {
+                const offset = target.getBoundingClientRect().top + window.pageYOffset - 50;
+                window.scrollTo({ top: offset, behavior: 'smooth' });
+            }, 250);
+        }
+    </script>
+</body>
+</html>
